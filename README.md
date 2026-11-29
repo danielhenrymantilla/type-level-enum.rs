@@ -56,4 +56,4 @@ fn as_runtime_bool<B: Bool::T>() -> bool {
 }
 ```
 
-[`type_level_enum!]: https://docs.rs/type-level-enum/*/type_level_enum/macro.type_level_enum.html
+[`type_level_enum!`]: https://docs.rs/type-level-enum/*/type_level_enum/macro.type_level_enum.html
