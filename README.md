@@ -1,5 +1,7 @@
 # `::type-level-enum`
 
+DIY `const`-generic `enum`s, sort to speak: define `enum`s which the macro lifts to the type-generic realm!
+
 [![Repository](https://img.shields.io/badge/repository-GitHub-brightgreen.svg)](
 https://github.com/danielhenrymantilla/type-level-enum.rs)
 [![Latest version](https://img.shields.io/crates/v/type-level-enum.svg)](
@@ -18,3 +20,40 @@ https://github.com/danielhenrymantilla/type-level-enum.rs/actions)
 https://github.com/rust-secure-code/safety-dance/)
 
 <!-- Templated by `cargo-generate` using https://github.com/danielhenrymantilla/proc-macro-template -->
+
+See [`type_level_enum!`], the main point of the crate, for more info about this.
+
+## Example
+
+```rust
+use ::type_level_enum::type_level_enum;
+
+type_level_enum! {
+    /// Type-level `bool`.
+    ///
+    /// Ought mostly to be used with concrete [`Bool::True`] and [`Bool::False`] types, though
+    /// in generic contexts <code>\<B: [Bool::T]\></code> can be used. The body, if desired, can
+    /// branch on this using [`B::VALUE`][`Bool::T::VALUE`], and match against:
+    ///   - either [`Bool::ValueEnum::True`],
+    ///   - or [`Bool::ValueEnum::False`]
+    pub enum Bool : T {
+        /// Type-level `true`
+        True,
+        /// Type-level `false`
+        False,
+    }
+}
+
+pub
+const
+fn as_runtime_bool<B: Bool::T>() -> bool {
+    const {
+        match B::VALUE {
+            Bool::ValueEnum::True => true,
+            Bool::ValueEnum::False => false,
+        }
+    }
+}
+```
+
+[`type_level_enum!]: https://docs.rs/type-level-enum/*/type_level_enum/macro.type_level_enum.html

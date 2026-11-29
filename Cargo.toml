@@ -16,8 +16,8 @@ repository = "https://github.com/danielhenrymantilla/type-level-enum.rs"
 documentation = "https://docs.rs/type-level-enum"
 readme = "README.md"
 
-# description = "…"
-# keywords = []
+description = "DIY `const`-generic `enum`s, sort to speak: define `enum`s which the macro lifts to the type-generic realm!"
+keywords = ["type-level", "enum", "kind", "type-level-enum", "const-generics"]
 
 [features]
 default = [
